@@ -1,0 +1,35 @@
+[Unit]
+Description=Design gallery (Next.js)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=gallery
+WorkingDirectory=/opt/design-gallery/app
+EnvironmentFile=/etc/design-gallery.env
+ExecStart=/opt/node/bin/node server.js
+Restart=always
+RestartSec=5
+# The board has 512 MB of RAM: keep Node well below it.
+Environment=NODE_OPTIONS=--max-old-space-size=160
+# Node 22 needs a newer C++ runtime than Debian 10 ships; this one comes from Debian (gcc 9.1.0-1).
+Environment=LD_LIBRARY_PATH=/opt/node/lib/compat
+# Sandbox: the gallery can only write its database folder and cannot gain privileges.
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/design-gallery
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+RestrictRealtime=true
+LockPersonality=true
+CapabilityBoundingSet=
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

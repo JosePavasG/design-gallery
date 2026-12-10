@@ -5,7 +5,12 @@ import { jwtVerify } from "jose";
 const WRITE_METHODS = new Set(["POST", "PUT", "DELETE", "PATCH"]);
 
 function getSecret() {
-  return new TextEncoder().encode(process.env.JWT_SECRET ?? "fallback-secret");
+  // No default: a known secret would let anyone forge an admin session.
+  const secret = process.env.JWT_SECRET;
+  if (!secret || secret.length < 32) {
+    throw new Error("JWT_SECRET is missing or shorter than 32 characters");
+  }
+  return new TextEncoder().encode(secret);
 }
 
 export async function middleware(request: NextRequest) {

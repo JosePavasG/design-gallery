@@ -3,7 +3,7 @@ import { AppShell } from "./_components/AppShell";
 import "@/index.css";
 
 export const metadata: Metadata = {
-  title: "Design Gallery — Curated UI/UX & Hardware Design Archive",
+  title: "Design Gallery",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
